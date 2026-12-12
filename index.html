@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Expenses</h1>
+    <div class="total"><span>Total spent</span><strong id="total">₹0.00</strong></div>
+  </header>
+
+  <form id="form">
+    <input type="hidden" id="editId">
+    <label>Title<input id="title" required placeholder="e.g. Groceries"></label>
+    <label>Amount (₹)<input id="amount" type="number" step="0.01" min="0.01" required></label>
+    <label>Category<select id="category"></select></label>
+    <label>Date<input id="date" type="date" required></label>
+    <div class="actions">
+      <button type="submit" id="submitBtn">Add expense</button>
+      <button type="button" id="cancelBtn" class="ghost" hidden>Cancel</button>
+    </div>
+    <p id="error" role="alert"></p>
+  </form>
+
+  <section class="toolbar">
+    <label>Filter
+      <select id="filter"><option value="">All categories</option></select>
+    </label>
+  </section>
+
+  <section id="breakdown"></section>
+
+  <ul id="list"></ul>
+  <p id="empty" hidden>No expenses yet. Add your first one above.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
